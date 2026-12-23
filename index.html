@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#05080e">
+<meta name="description" content="Drift.Off — MeowNet's best lounge.">
+<title>drift.off — meownet’s best lounge</title>
+<style>
+:root{color-scheme:dark;--bg:#05080e;--blue:#38aaff;--light:#8bd4ff;--white:#f4f8ff;--muted:#9aa9ba;--line:rgba(87,174,255,.22)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;background:var(--bg)}body{margin:0;background:var(--bg);color:var(--white);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}button{font:inherit}
+.brand{position:absolute;z-index:5;top:29px;left:clamp(22px,5vw,66px);display:inline-flex;align-items:center;gap:10px;font-size:20px;font-weight:780;letter-spacing:-.9px;text-shadow:0 0 22px #38aaff48}.brand-dot{width:9px;height:9px;border-radius:50%;background:var(--light);box-shadow:0 0 11px var(--blue),0 0 24px #38aaffb3}
+.hero{position:relative;display:grid;min-height:100svh;min-height:max(680px,100svh);overflow:hidden;isolation:isolate;place-items:center;text-align:center;background:#080e17}.hero-video,.hero-shade{position:absolute;inset:0;width:100%;height:100%}.hero-video{z-index:-3;object-fit:cover;opacity:.72}.hero-shade{z-index:-2;background:linear-gradient(180deg,#03070d7a 0%,#03070d3d 36%,#03070d9e 74%,#05080e 100%),radial-gradient(ellipse at center,#040c1714,#03070d85 78%)}
+.hero-content{width:min(900px,calc(100% - 38px));padding:100px 0 80px;animation:rise .9s ease both}.kicker,.label{color:#b8dfff;font-size:10px;font-weight:800;letter-spacing:3.3px;text-transform:uppercase}.kicker{margin:0 0 18px;letter-spacing:4px}h1{margin:0;font-size:clamp(66px,13vw,142px);line-height:.92;font-weight:800;letter-spacing:-.085em;text-shadow:0 5px 42px #0000007a,0 0 42px #329cff2e}.subtitle{margin:24px 0 32px;color:#f2f8ffe0;font-size:clamp(15px,2.2vw,19px)}
+.primary{display:inline-flex;min-height:51px;padding:0 29px;align-items:center;justify-content:center;border:1px solid #9ddaffb3;border-radius:999px;color:#04111e;background:linear-gradient(110deg,#36aaff,#8bd4ff);box-shadow:0 0 25px #38aaff47,inset 0 1px #ffffff73;font-size:13px;font-weight:850;letter-spacing:.35px;transition:transform .2s,box-shadow .2s}.primary:hover{transform:translateY(-2px);box-shadow:0 0 36px #38aaff7a,inset 0 1px #ffffff8c}
+.scroll{position:absolute;bottom:29px;left:50%;transform:translateX(-50%);color:#dcefff a6;color:#dcefffa6;font-size:10px;letter-spacing:2.4px;text-transform:uppercase}.scroll:after{content:"";display:block;width:1px;height:27px;margin:12px auto 0;background:linear-gradient(var(--light),transparent)}
+.section{width:min(1120px,calc(100% - 44px));margin:0 auto}.welcome{padding:104px 0 80px;text-align:center}.label{margin:0 0 18px;color:var(--light)}h2{margin:0;font-size:clamp(25px,4vw,39px);line-height:1.18;letter-spacing:-.055em;font-weight:780}.copy{max-width:760px;margin:22px auto 0;color:var(--muted);font-size:15px;line-height:1.9}
+.gallery-section{padding:20px 0 94px}.gallery-heading{margin-bottom:27px;text-align:center}.gallery-heading h2{font-size:clamp(27px,4vw,36px)}.gallery-shell{position:relative;min-height:300px;overflow:hidden;border:1px solid var(--line);border-radius:19px;background:radial-gradient(ellipse at 50% 0%,#267fcc1f,transparent 58%),linear-gradient(145deg,#0c1420,#080d15);box-shadow:0 18px 65px #00000047,0 0 36px #2589dc0b}.track{display:flex;min-height:300px;transition:transform .45s cubic-bezier(.2,.75,.25,1)}.slide{flex:0 0 100%;min-width:0;min-height:300px}.slide img{display:block;width:100%;height:100%;min-height:300px;object-fit:cover}.empty{display:grid;min-height:300px;padding:35px 22px;place-items:center;text-align:center}.empty-inner{max-width:440px}.symbol{display:grid;width:54px;height:54px;margin:0 auto 18px;place-items:center;border:1px solid #5fb7ff47;border-radius:17px;color:var(--light);background:#277ec21f;box-shadow:0 0 26px #38aaff17}.symbol svg{width:25px;height:25px}.empty h3{margin:0 0 9px;font-size:18px}.empty p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
+.controls{position:absolute;inset:auto 17px 17px;display:flex;align-items:center;justify-content:space-between;pointer-events:none}.arrow{display:grid;width:39px;height:39px;place-items:center;pointer-events:auto;border:1px solid #94cbf547;border-radius:50%;color:#eaf6ff;background:#040a12b8;backdrop-filter:blur(12px);cursor:pointer;transition:.2s}.arrow:hover{transform:scale(1.06);border-color:#72c6ffb3;background:#154a74cc}.arrow svg{width:16px;height:16px}.dots{display:flex;align-items:center;gap:7px;pointer-events:auto}.dot{width:6px;height:6px;padding:0;border:0;border-radius:50%;background:#cee5fa59;cursor:pointer}.dot.active{width:18px;border-radius:99px;background:var(--light);box-shadow:0 0 10px #38aaff8c}
+.submit-section{padding:5px 0 106px;text-align:center}.submit-section p{margin:0 0 23px;color:#c0cbd8;font-size:15px}.footer{padding:25px 20px 29px;border-top:1px solid #84a5c81a;color:#728195;font-size:11px;letter-spacing:.2px;text-align:center}
+@keyframes rise{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}@media(max-width:600px){.hero{min-height:100svh}.hero-video{opacity:.63}.brand{top:23px}.welcome{padding:79px 0 64px}.gallery-section{padding-bottom:74px}.gallery-shell,.track,.slide,.empty{min-height:260px}.slide img{min-height:260px}.submit-section{padding-bottom:82px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<header class="hero" id="top">
+<a class="brand" href="index.html" aria-label="drift.off home"><span class="brand-dot"></span><span>drift.off</span></a>
+<video class="hero-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true"><source src="copy_11A7556E-2DA0-4A59-8583-A3649372F3C5.mov" type="video/quicktime"></video>
+<div class="hero-shade" aria-hidden="true"></div>
+<div class="hero-content"><p class="kicker">a place to slow down</p><h1>drift.off</h1><p class="subtitle">meownet’s best lounge</p><a class="primary" href="https://meowii.app/room/Drift.Off" target="_blank" rel="noopener noreferrer">Play Now</a></div>
+<a class="scroll" href="#welcome">scroll to explore</a>
+</header>
+<main>
+<section class="section welcome" id="welcome"><p class="label">welcome in</p><h2>WELCOME TO THE DRIFT OFF OFFICIAL SITE</h2><p class="copy">Welcome to your new favorite lounge, Drift.Off. Jump in, sit back, relax, and get cozy. From a wide variety of places to sit and chat with your friends, or find new games to play, Drift.Off is the place for you. Come explore now.</p></section>
+<section class="section gallery-section" id="gallery"><div class="gallery-heading"><p class="label">made by the community</p><h2>gallery</h2></div>
+<div class="gallery-shell" aria-label="Community artwork gallery"><div class="track" id="track"><div class="slide"><div class="empty"><div class="empty-inner"><div class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="4" width="17" height="16" rx="2.5" stroke="currentColor" stroke-width="1.5"/><circle cx="9" cy="10" r="1.7" stroke="currentColor" stroke-width="1.5"/><path d="m5 17 4.5-4 3.2 2.7 2.4-2 3.9 3.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>Community art is on its way.</h3><p>Approved Drift.Off artwork will show up here. Check back soon!</p></div></div></div></div>
+<div class="controls" id="controls" hidden><button class="arrow" id="prev" type="button" aria-label="Previous artwork"><svg viewBox="0 0 24 24" fill="none"><path d="m15 18-6-6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="dots" id="dots" aria-label="Choose artwork"></div><button class="arrow" id="next" type="button" aria-label="Next artwork"><svg viewBox="0 0 24 24" fill="none"><path d="m9 18 6-6-6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div></section>
+<section class="section submit-section"><p>Looking to submit artwork? You’re in the right spot!</p><a class="primary" href="submit.html">Submit Artwork</a></section>
+</main>
+<footer class="footer"><a href="#top">Back to Top</a><span aria-hidden="true"> · </span>drift.off © 2026 · Made for MeowNet</footer>
+<script>
+/* Add approved image filenames after uploading them beside index.html.
+   Example: const GALLERY_IMAGES = ["gallery-01.jpg", "gallery-02.png"]; */
+const GALLERY_IMAGES = [];
+const track=document.getElementById("track"),controls=document.getElementById("controls"),dots=document.getElementById("dots");
+let current=0;
+function update(){track.style.transform=`translateX(-${current*100}%)`;dots.querySelectorAll(".dot").forEach((d,i)=>d.classList.toggle("active",i===current))}
+function render(){
+ if(!GALLERY_IMAGES.length)return;
+ track.innerHTML=GALLERY_IMAGES.map((src,i)=>`<div class="slide"><img src="${encodeURI(src)}" alt="Drift.Off community artwork ${i+1}" loading="lazy"></div>`).join("");
+ dots.innerHTML=GALLERY_IMAGES.map((_,i)=>`<button class="dot${i===0?" active":""}" type="button" aria-label="Show artwork ${i+1}" data-slide="${i}"></button>`).join("");
+ controls.hidden=GALLERY_IMAGES.length<2;dots.hidden=GALLERY_IMAGES.length<2;update();
+}
+document.getElementById("prev").addEventListener("click",()=>{current=(current-1+GALLERY_IMAGES.length)%GALLERY_IMAGES.length;update()});
+document.getElementById("next").addEventListener("click",()=>{current=(current+1)%GALLERY_IMAGES.length;update()});
+dots.addEventListener("click",e=>{const b=e.target.closest("[data-slide]");if(!b)return;current=Number(b.dataset.slide);update()});
+render();
+</script>
+</body>
+</html>
